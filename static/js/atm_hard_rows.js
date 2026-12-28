@@ -368,5 +368,7 @@ var ATM_HARD_ROWS = [
   { type: 'RAG', harness: 'ATM-RAG',   model: 'Qwen3-VL-8B-Instruct', qs: 13.80, recall: 30.40, total_tokens: null, link: 'https://github.com/JingbiaoMei/ATM-Bench' },
   { type: 'RAG', harness: 'HippoRAG2', model: 'DeepSeek-V4-flash (mem+ans)', qs: 12.27, recall: 32.16, total_tokens: null, link: 'https://github.com/OSU-NLP-Group/HippoRAG', notes: { qs: '*' } },
   { type: 'Memory', harness: 'Graphon V1', model: 'GPT-6.1 Terra', qs: 65.61, recall: 66.57, total_tokens: null, link: 'https://graphon.ai', notes: { model: '\u2021' } },
-  { type: 'Memory', harness: 'duorou-memory', model: 'GPT-6.1 Terra', qs: 45.04, recall: 80.76, total_tokens: null, link: 'https://github.com/Qiuxiangxiang/duorou-memory', notes: { model: '\u204e' } }
+  { type: 'Memory', harness: 'duorou-memory', model: 'GPT-6.1 Terra', qs: 45.04, recall: 80.76, total_tokens: null, link: 'https://github.com/Qiuxiangxiang/duorou-memory', notes: { model: '\u204e' } },
+  // Omega Memory (research harness): unreleased branch cfa91460 (PRs #1000/#1005/#1011) + Claude Opus 5.6 (high), self-reported (exact Hard QS 61.1828%, 6.33M tokens, $16.38 at 5-min cache-write list-price equivalent incl. vision; recall omitted as logged 30.01% counts first 10 agent-seen IDs).
+  { type: 'Memory', harness: 'Omega Memory (research harness)', model: 'Claude Opus 5.6 (high)', qs: 61.18, recall: null, total_tokens: 6.33, cost_usd: 16.38, link: 'https://github.com/nik13/20261228_omega-memory_atm-bench-wave1a', notes: { qs: '\u25b3', total_tokens: '\u25b3', cost_usd: '\u25b3' } }
 ];

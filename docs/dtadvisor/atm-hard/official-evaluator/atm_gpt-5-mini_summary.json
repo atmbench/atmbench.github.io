@@ -1,0 +1,22 @@
+{
+  "count": 31,
+  "correct": 21.645238095238096,
+  "accuracy": 0.6982334869431643,
+  "by_qtype": {
+    "number": {
+      "count": 6,
+      "correct": 4.0,
+      "accuracy": 0.6666666666666666
+    },
+    "list_recall": {
+      "count": 12,
+      "correct": 9.645238095238096,
+      "accuracy": 0.8037698412698413
+    },
+    "open_end": {
+      "count": 13,
+      "correct": 8.0,
+      "accuracy": 0.6153846153846154
+    }
+  }
+}

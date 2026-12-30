@@ -369,5 +369,5 @@ var ATM_HARD_ROWS = [
   { type: 'RAG', harness: 'HippoRAG2', model: 'DeepSeek-V4-flash (mem+ans)', qs: 12.27, recall: 32.16, total_tokens: null, link: 'https://github.com/OSU-NLP-Group/HippoRAG', notes: { qs: '*' } },
   { type: 'Memory', harness: 'Graphon V1', model: 'GPT-6.1 Terra', qs: 65.61, recall: 66.57, total_tokens: null, link: 'https://graphon.ai', notes: { model: '\u2021' } },
   { type: 'Memory', harness: 'duorou-memory', model: 'GPT-6.1 Terra', qs: 45.04, recall: 80.76, total_tokens: null, link: 'https://github.com/Qiuxiangxiang/duorou-memory', notes: { model: '\u204e' } },
-  { type: 'Memory', harness: 'DTAdvisor', model: 'GPT-6.1 Terra (high)', qs: 69.82, recall: 57.28, total_tokens: 3.152620, cost_usd: null, link: 'https://antdigital.com/', notes: { model: '\u2016', total_tokens: '\u2016' } }
+  { type: 'Memory', harness: 'DTAdvisor', model: 'GPT-6.1 Terra (high)', qs: 69.82, recall: 57.28, total_tokens: 3.152620, cost_usd: 2.24375685, link: 'https://antdigital.com/', notes: { model: '\u2016', total_tokens: '\u2016', cost_usd: '\u2016' } }
 ];

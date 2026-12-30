@@ -21,7 +21,47 @@
     "generative_tokens": 1757316,
     "query_encoder_tokens": 1395304,
     "judge_tokens": 9810,
-    "cost_usd": null,
+    "cost_usd": 2.24375685,
+    "cost_accounting": {
+      "basis": "Estimated API-equivalent cost in USD for the 31 Hard queries. Rates use the standard short-context tier in Tokdash 2.0.54.",
+      "rates_source": "https://github.com/JingbiaoMei/Tokdash/blob/2b278dc4d8226d66fc3496cf958d9893ace5e654/src/tokdash/pricing_db.json",
+      "counters": "dtadvisor/atm-hard/query-cost.csv",
+      "calculation": "For planning and reading, write30m is a subset of input. Multiply (input - write30m), write30m and output by their respective rates, then divide the sum by one million. Output includes reasoning. There were no cache hits or 12-hour writes. For the advisor, multiply input and output by the proxy rates and divide the sum by one million.",
+      "gpt-6.1-terra": {
+        "usd_per_million": {
+          "input": 1,
+          "write30m": 1.25,
+          "output": 5
+        },
+        "planning": {
+          "calls": 31,
+          "input": 143619,
+          "write30m": 143526,
+          "output": 26881,
+          "cost_usd": 0.3139055
+        },
+        "reader": {
+          "calls": 31,
+          "input": 1428604,
+          "write30m": 1428511,
+          "output": 27442,
+          "cost_usd": 1.92294175
+        }
+      },
+      "advisor": {
+        "model": "Qwen3.5-4B",
+        "pricing_proxy": "Tokdash has no rate for the local fine-tuned 4B model. We use qwen3.5-9b rates for this estimate.",
+        "usd_per_million": {
+          "input": 0.05,
+          "output": 0.15
+        },
+        "calls": 62,
+        "input": 127059,
+        "output": 3711,
+        "cost_usd": 0.0069096
+      },
+      "excluded": "Local embedding and reranking (1,395,304 positions) have no assigned API price. The estimate also excludes training, indexing and judging."
+    },
     "code_available": false,
     "advisor": "Qwen3.5-4B fine-tuned on synthetic tasks",
     "planner": "GPT-6.1 Terra (high)",
@@ -30,7 +70,7 @@
     "inputs": "The planner and reader use public question types. The system uses the released SGM and emails, selected raw photos and video frames. No additional captioning model was used.",
     "processing": "Category-level retrieval rules include an activity search that fired once. List slots map to memory IDs. The spending route can sum selected amounts. Five invalid advisor selections were discarded and the event retrieval path remained active.",
     "recall": "First ten distinct IDs in final reader order. Recall@10 is the macro average against the released evidence for each question.",
-    "token_accounting": "Query-time encoder positions plus advisor, planner and reader input and output. Indexing, training and judge usage are excluded. USD cost is unavailable.",
+    "token_accounting": "Query-time encoder positions plus advisor, planner and reader input and output. Indexing, training and judge usage are excluded.",
     "predictions": "dtadvisor/atm-hard/predictions.jsonl",
     "grades": "dtadvisor/atm-hard/official-evaluator/atm_gpt-5-mini.json",
     "summary": "dtadvisor/atm-hard/official-evaluator/atm_gpt-5-mini_summary.json",

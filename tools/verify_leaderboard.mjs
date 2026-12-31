@@ -174,6 +174,26 @@ function validateJudgeUsage(name, block) {
   assert(block.judge_calls === verdictIds.size, `${name}: judge_calls ${block.judge_calls} != verdicts ${verdictIds.size}`);
 }
 
+// Check both Graphon Main scores. Its retrieval lists can be shorter than ten,
+// so this checks question scores only, independently of retrieval depth.
+for (const [model, file] of [
+  ['GPT-6 Astra', 'graphon-v1-deep-gpt-6-astra.json'],
+  ['DeepSeek V4.1 Flash', 'graphon-v1-deep-deepseek-v4.1-flash.json'],
+]) {
+  const name = `Graphon V1 ${model}`;
+  const rows = main.rows.filter(r => r.harness === 'Graphon V1' && r.answer_model === model);
+  assert(rows.length === 1, `${name}: expected one Main row`);
+  const evidence = JSON.parse(readFileSync(path.join(root, 'docs', file), 'utf8'));
+  assert(evidence.row.harness === 'Graphon V1' && evidence.row.answer_model === model,
+    `${name}: evidence row mismatch`);
+  const split = evidence.splits.main;
+  const { questions, scores, per_type, qs_percent } = split;
+  validateSplit(name, { questions, scores, per_type, qs_percent }, 1013);
+  assert(scores.every(s => typeof s.id === 'string' && s.id.length > 0) &&
+    new Set(scores.map(s => s.id)).size === questions, `${name}: invalid question IDs`);
+  close(rows[0].qs, Number(qs_percent.toFixed(2)), `${name} displayed QS`, 1e-9);
+}
+
 const mainMemexa = row(main, 'Memexa v2');
 const hardMemexa = row(hard, 'Memexa v2');
 const recall = row(main, 'RE-call');
